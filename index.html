@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyWise AI - Pocket Money Tracker</title>
+<title>MoneyWise AI - No Cap Pocket Money Tracker</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#eef6ff;color:#123}
@@ -30,53 +30,53 @@ small{color:#555}
 <body>
 <header>
 <h1>💰 MoneyWise AI</h1>
-<p>Track pocket money, reach your goal, spend smarter</p>
+<p>No cap 💸 track your pocket money, flex your savings, reach your goal fr fr</p>
 </header>
 <main>
 
 <section class="card">
-<h2>🎯 My Saving Goal</h2>
+<h2>🎯 My Main Character Goal</h2>
 <div class="row">
 <input id="goalName" placeholder="Goal name e.g. Headphones">
 <input id="goalAmount" type="number" placeholder="Target amount ₹">
 <input id="goalDate" type="date">
 </div>
-<button class="green" onclick="saveGoal()">Save Goal</button>
-<p id="goalText">No goal set yet.</p>
+<button class="green" onclick="saveGoal()">Lock In My Goal 🔒</button>
+<p id="goalText">No goal yet bestie, set one rn.</p>
 <div class="barbg"><div class="bar" id="goalBar"></div></div>
 <p id="goalLeft"></p>
 </section>
 
 <section class="card">
-<h2>📊 Dashboard</h2>
+<h2>📊 The Tea: Dashboard</h2>
 <div class="grid">
-<div class="stat">Money Received<b id="totalIn">₹0</b></div>
-<div class="stat">Money Spent<b id="totalOut">₹0</b></div>
-<div class="stat">Balance<b id="balance">₹0</b></div>
-<div class="stat">This Month Spent<b id="monthOut">₹0</b></div>
+<div class="stat">Bag Secured 🤑<b id="totalIn">₹0</b></div>
+<div class="stat">Money Gone 💀<b id="totalOut">₹0</b></div>
+<div class="stat">Current Vibe (Balance)<b id="balance">₹0</b></div>
+<div class="stat">This Month's Damage<b id="monthOut">₹0</b></div>
 </div>
-<h3>Spending by Category</h3>
-<div id="chart">No spending yet.</div>
+<h3>Where's The Money Going? 👀</h3>
+<div id="chart">No spending yet, W bestie.</div>
 </section>
 
 <section class="card">
-<h2>🤖 Smart Alerts & AI Money Coach</h2>
+<h2>🤖 AI Bestie Alerts</h2>
 <div id="alerts"></div>
 <div class="row">
 <input id="budget" type="number" placeholder="Monthly budget ₹">
-<button class="green" onclick="saveBudget()">Save Monthly Budget</button>
+<button class="green" onclick="saveBudget()">Set Budget, No Overspending</button>
 </div>
 <p id="streak"></p>
 <div id="badges"></div>
 </section>
 
 <section class="card">
-<h2 id="formTitle">➕ Add Entry</h2>
+<h2 id="formTitle">➕ Drop An Entry</h2>
 <div class="row">
 <input id="date" type="date">
 <select id="type">
-<option value="out">Money Out</option>
-<option value="in">Money In</option>
+<option value="out">Money Out 💸</option>
+<option value="in">Money In 🤑</option>
 </select>
 <select id="category">
 <option>Food</option><option>Snacks</option><option>Travel</option>
@@ -85,14 +85,14 @@ small{color:#555}
 </select>
 <input id="amount" type="number" placeholder="Amount ₹">
 </div>
-<input id="note" placeholder="Note e.g. Bus fare, Mom gave pocket money">
-<button onclick="addEntry()" id="saveBtn">Add Entry</button>
-<button class="grey" onclick="cancelEdit()" id="cancelBtn" style="display:none">Cancel Edit</button>
+<input id="note" placeholder="Spill the tea e.g. Bus fare, Mom gave pocket money">
+<button onclick="addEntry()" id="saveBtn">Add It, Bestie ✨</button>
+<button class="grey" onclick="cancelEdit()" id="cancelBtn" style="display:none">Nvm, Cancel</button>
 <p id="msg"></p>
 </section>
 
 <section class="card">
-<h2>📜 Saved History</h2>
+<h2>📜 Receipts (Saved History)</h2>
 <div class="row">
 <select id="filterCat" onchange="render()">
 <option value="">All Categories</option>
@@ -100,7 +100,7 @@ small{color:#555}
 <option>Recharge</option><option>Study</option><option>Fun</option>
 <option>Shopping</option><option>Pocket Money</option><option>Gift</option><option>Other</option>
 </select>
-<input id="search" placeholder="Search note..." oninput="render()">
+<input id="search" placeholder="Search the receipts..." oninput="render()">
 </div>
 <div id="list"></div>
 </section>
@@ -124,42 +124,42 @@ function saveAll(){
 }
 function saveGoal(){
  let name=$("goalName").value.trim(),amount=+$("goalAmount").value,date=$("goalDate").value;
- if(!name||!amount||amount<=0||!date){alert("Goal name, positive amount and date are required.");return;}
- if(date<today){alert("Goal date cannot be in the past.");return;}
+ if(!name||!amount||amount<=0||!date){alert("Bestie, goal name, positive amount and date are required fr.");return;}
+ if(date<today){alert("Bruh, goal date cannot be in the past 💀");return;}
  goal={name,amount,date};saveAll();render();
 }
 function saveBudget(){
  budget=+$("budget").value;
- if(!budget||budget<=0){alert("Enter a positive monthly budget.");return;}
+ if(!budget||budget<=0){alert("Enter a positive monthly budget bestie.");return;}
  saveAll();render();
 }
 function addEntry(){
  let date=$("date").value,type=$("type").value,category=$("category").value;
  let amount=+$("amount").value,note=$("note").value.trim();
- if(!date||!category||!note){$("msg").textContent="⚠️ Date, category and note cannot be blank.";return;}
- if(!amount||amount<=0){$("msg").textContent="⚠️ Amount must be more than ₹0.";return;}
- if(date>today){$("msg").textContent="⚠️ Date cannot be in the future.";return;}
+ if(!date||!category||!note){$("msg").textContent="⚠️ Bestie, date, category and note cannot be blank.";return;}
+ if(!amount||amount<=0){$("msg").textContent="⚠️ Bruh, amount must be more than ₹0 💀";return;}
+ if(date>today){$("msg").textContent="⚠️ Future date? Nice try bestie, not allowed.";return;}
  if(editId){
    let e=entries.find(x=>x.id===editId);
    Object.assign(e,{date,type,category,amount,note});
-   editId=null;$("formTitle").textContent="➕ Add Entry";$("saveBtn").textContent="Add Entry";$("cancelBtn").style.display="none";
+   editId=null;$("formTitle").textContent="➕ Drop An Entry";$("saveBtn").textContent="Add It, Bestie ✨";$("cancelBtn").style.display="none";
  }else{
    entries.push({id:Date.now(),date,type,category,amount,note});
  }
- $("amount").value="";$("note").value="";$("msg").textContent="✅ Saved!";
+ $("amount").value="";$("note").value="";$("msg").textContent="✅ Slay, saved!";
  saveAll();render();
 }
 function editEntry(id){
  let e=entries.find(x=>x.id===id);editId=id;
  $("date").value=e.date;$("type").value=e.type;$("category").value=e.category;
  $("amount").value=e.amount;$("note").value=e.note;
- $("formTitle").textContent="✏️ Edit Entry";$("saveBtn").textContent="Update Entry";
+ $("formTitle").textContent="✏️ Fix This Entry";$("saveBtn").textContent="Update It Bestie";
  $("cancelBtn").style.display="block";window.scrollTo(0,0);
 }
 function cancelEdit(){editId=null;$("amount").value="";$("note").value="";
- $("formTitle").textContent="➕ Add Entry";$("saveBtn").textContent="Add Entry";$("cancelBtn").style.display="none";}
+ $("formTitle").textContent="➕ Drop An Entry";$("saveBtn").textContent="Add It, Bestie ✨";$("cancelBtn").style.display="none";}
 function deleteEntry(id){
- if(confirm("Delete this entry?")){entries=entries.filter(x=>x.id!==id);saveAll();render();}
+ if(confirm("Delete this receipt bestie?")){entries=entries.filter(x=>x.id!==id);saveAll();render();}
 }
 function render(){
  let sorted=[...entries].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
@@ -179,40 +179,40 @@ function render(){
  $("chart").innerHTML=Object.keys(cats).length?
   Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
   `<div class="catbar">${c}: ₹${v}<div class="catfill" style="width:${v/max*100}%"></div></div>`).join("")
-  :"No spending yet.";
+  :"No spending yet, W bestie.";
 
  let alerts=[];
  if(goal){
    let left=Math.max(goal.amount-balance,0);
    let days=Math.max(Math.ceil((new Date(goal.date)-new Date(today))/86400000),0);
    let pct=goal.amount?Math.min(balance/goal.amount*100,100):0;
-   $("goalText").textContent=`🎯 ${goal.name}: ₹${Math.max(balance,0)} saved of ₹${goal.amount} (${pct.toFixed(0)}%)`;
+   $("goalText").textContent=`🎯 ${goal.name}: ₹${Math.max(balance,0)} saved of ₹${goal.amount} (${pct.toFixed(0)}%), you're cooking 🔥`;
    $("goalBar").style.width=pct+"%";
-   $("goalLeft").textContent=left===0?"🎉 Goal completed!":`₹${left} left • ${days} days left`;
-   if(left>0&&days>0)alerts.push(`💡 Save ₹${Math.ceil(left/days)} per day for ${days} days to reach your ${goal.name} goal.`);
-   if(left===0)alerts.push(`🎉 Congratulations! You reached your ${goal.name} goal.`);
+   $("goalLeft").textContent=left===0?"🎉 Goal completed, main character energy!":`₹${left} left bestie • ${days} days left, lock in`;
+   if(left>0&&days>0)alerts.push(`💡 Bestie, save ₹${Math.ceil(left/days)} per day for ${days} days and your ${goal.name} goal is yours, no cap.`);
+   if(left===0)alerts.push(`🎉 Slay! You reached your ${goal.name} goal, periodt.`);
  }else{
-   $("goalText").textContent="No goal set yet.";$("goalBar").style.width="0%";$("goalLeft").textContent="";
-   alerts.push("🎯 Set a saving goal to get your daily saving plan.");
+   $("goalText").textContent="No goal yet bestie, set one rn.";$("goalBar").style.width="0%";$("goalLeft").textContent="";
+   alerts.push("🎯 Bestie, set a goal rn to get your daily saving plan.");
  }
  let top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
- if(top&&totalOut)alerts.push(`⚠️ ${top[0]} is ${Math.round(top[1]/totalOut*100)}% of your spending (₹${top[1]}). Reducing it will help your goal.`);
+ if(top&&totalOut)alerts.push(`⚠️ Bruh, ${top[0]} is lowkey ${Math.round(top[1]/totalOut*100)}% of your spending (₹${top[1]}). That's the villain rn 💀`);
  if(budget){
-   alerts.push(monthOut>budget?`🚨 Budget crossed! You spent ₹${monthOut} of ₹${budget} this month.`:
-   `✅ Budget safe: ₹${monthOut} spent of ₹${budget}, ₹${budget-monthOut} remaining.`);
+   alerts.push(monthOut>budget?`🚨 Bruh, budget crossed! 💀 You spent ₹${monthOut} of ₹${budget} this month.`:
+   `✅ W! Budget safe: ₹${monthOut} spent of ₹${budget}, ₹${budget-monthOut} remaining bestie.`);
  }
- if(balance<0)alerts.push("🚨 Your balance is negative. Pause non-essential spending.");
- if(!alerts.length)alerts.push("✅ Great job! Your spending looks balanced.");
+ if(balance<0)alerts.push("🚨 Bruh, your balance is negative 💀 Pause the spending bestie.");
+ if(!alerts.length)alerts.push("✅ W bestie! 🔥 Your spending looks balanced fr.");
  $("alerts").innerHTML=alerts.map(a=>`<div class="alert">${a}</div>`).join("");
 
  let spendDays=new Set(entries.filter(e=>e.type==="out").map(e=>e.date));
  let streak=0,d=new Date();
  while(!spendDays.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1);if(streak>30)break;}
- $("streak").textContent="🔥 No-spend streak: "+streak+" day(s)";
+ $("streak").textContent="🔥 No-spend streak: "+streak+" day(s), keep slaying";
  let badges=[];
- if(entries.length>=1)badges.push("🏅 First Entry");
- if(entries.length>=10)badges.push("🏅 Regular Tracker");
- if(balance>=500)badges.push("🏅 Super Saver");
+ if(entries.length>=1)badges.push("🏅 First Entry Bestie");
+ if(entries.length>=10)badges.push("🏅 Receipts Keeper");
+ if(balance>=500)badges.push("🏅 Super Saver Slay");
  if(streak>=3)badges.push("🏅 No-Spend Hero");
  $("badges").innerHTML=badges.map(b=>`<span class="badge">${b}</span>`).join("");
 
@@ -224,7 +224,7 @@ function render(){
    ${e.note}<br><small>${e.date}</small></div>
    <div><button onclick="editEntry(${e.id})">Edit</button>
    <button class="red" onclick="deleteEntry(${e.id})">Delete</button></div>
-  </div>`).join(""):"No entries found.";
+  </div>`).join(""):"No receipts found bestie.";
 }
 render();
 </script>
