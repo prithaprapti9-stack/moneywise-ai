@@ -3,131 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoneyWise AI - Gen-Z Pocket Money & Vibe Check</title>
+<title>MoneyWise AI - Pocket Money Tracker</title>
 <style>
-:root{--primary:#6366f1;--primary-dark:#4f46e5;--secondary:#10b981;--accent:#f59e0b;--danger:#ef4444;--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:var(--bg);color:var(--text);padding:20px}
-.container{max-width:960px;margin:0 auto}
-header{background:linear-gradient(135deg,#6366f1,#ec4899);padding:25px;border-radius:18px;text-align:center;margin-bottom:20px}
-.gamer-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:var(--card);border:1px solid #334155;padding:15px 20px;border-radius:14px;margin-bottom:20px;gap:15px}
-.badge-pill{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid #f59e0b;padding:6px 14px;border-radius:20px;font-weight:700}
-.streak-pill{background:rgba(239,68,68,.15);color:#f87171;border:1px solid #ef4444;padding:6px 14px;border-radius:20px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:20px}
-.card{background:var(--card);padding:20px;border-radius:16px;border:1px solid #334155}
-.card h2{font-size:1.2rem;margin-bottom:15px;color:#a5b4fc}
-.stats-box{display:flex;justify-content:space-between;background:#0f172a;padding:15px;border-radius:12px;margin-bottom:15px}
-.stat-item{text-align:center}.stat-item span{display:block;font-size:.8rem;color:var(--muted)}.stat-item strong{font-size:1.3rem}
-.form-group{margin-bottom:12px}label{display:block;font-size:.85rem;margin-bottom:5px;color:var(--muted)}
-input,select{width:100%;padding:10px 12px;background:#0f172a;border:1px solid #334155;color:white;border-radius:8px}
-button{width:100%;padding:12px;background:var(--primary);color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer}
-button:hover{background:var(--primary-dark)}
-.btn-ai{background:linear-gradient(135deg,#10b981,#059669)}
-.btn-skip{background:linear-gradient(135deg,#f59e0b,#d97706);margin-top:10px}
-.ai-response{margin-top:15px;padding:15px;border-radius:12px;background:#0f172a;border-left:4px solid var(--secondary);line-height:1.5;display:none}
-.progress-container{width:100%;background:#0f172a;border-radius:10px;height:14px;margin-top:8px;overflow:hidden;border:1px solid #334155}
-.progress-bar{height:100%;background:linear-gradient(90deg,#10b981,#34d399);width:0%;transition:width .4s}
-.expense-list{list-style:none;max-height:180px;overflow-y:auto;margin-top:10px}
-.expense-item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #334155;font-size:.9rem}
-.tag{padding:3px 8px;border-radius:8px;font-size:.75rem;font-weight:700}
-.tag-need{background:rgba(59,130,246,.2);color:#60a5fa}.tag-want{background:rgba(236,72,153,.2);color:#f472b6}
-.reward-toast{position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:white;padding:15px 22px;border-radius:14px;font-weight:700;display:none;z-index:1000;max-width:340px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef6ff;color:#123}
+header{background:linear-gradient(135deg,#0077ff,#00b894);color:#fff;padding:22px;text-align:center}
+main{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#e8f4ff;padding:14px;border-radius:12px;text-align:center}
+.stat b{font-size:22px;display:block}
+input,select,button{width:100%;padding:11px;margin:6px 0;border:1px solid #bbb;border-radius:9px}
+button{background:#0077ff;color:#fff;border:0;font-weight:bold;cursor:pointer}
+button.red{background:#e74c3c} button.green{background:#00b894} button.grey{background:#636e72}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.barbg{background:#ddd;height:22px;border-radius:20px;overflow:hidden}
+.bar{height:100%;background:#00b894;width:0%}
+.catbar{margin:8px 0}.catfill{height:16px;background:#0077ff;border-radius:10px}
+.entry{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0}
+.entry button{width:auto;padding:7px 10px}
+.alert{background:#fff3cd;padding:12px;border-radius:10px;margin:8px 0}
+.badge{display:inline-block;background:#ffeaa7;padding:7px 12px;border-radius:20px;margin:4px;font-weight:bold}
+small{color:#555}
 </style>
 </head>
 <body>
-<div class="container">
-<header><h1>💸 MoneyWise AI</h1><p>No Cap Finance • Pass the Vibe Check • Level Up Your Bag 💰</p></header>
+<header>
+<h1>💰 MoneyWise AI</h1>
+<p>Track pocket money, reach your goal, spend smarter</p>
+</header>
+<main>
 
-<div class="gamer-bar">
-<span class="badge-pill" id="levelBadge">🐣 Lvl 1: Broke Era</span>
-<div style="font-weight:700;color:#38bdf8">⚡ Aura XP: <span id="xpPoints">50</span> / <span id="nextLevelXp">200</span></div>
-<span class="streak-pill">🔥 1 Day W-Streak</span>
+<section class="card">
+<h2>🎯 My Saving Goal</h2>
+<div class="row">
+<input id="goalName" placeholder="Goal name e.g. Headphones">
+<input id="goalAmount" type="number" placeholder="Target amount ₹">
+<input id="goalDate" type="date">
 </div>
+<button class="green" onclick="saveGoal()">Save Goal</button>
+<p id="goalText">No goal set yet.</p>
+<div class="barbg"><div class="bar" id="goalBar"></div></div>
+<p id="goalLeft"></p>
+</section>
 
+<section class="card">
+<h2>📊 Dashboard</h2>
 <div class="grid">
-<div class="card">
-<h2>📊 Bag Status & Dream Cop</h2>
-<div class="stats-box">
-<div class="stat-item"><span>Total Bag</span><strong id="displayBudget" style="color:#818cf8">₹2,000</strong></div>
-<div class="stat-item"><span>Spent</span><strong id="displaySpent" style="color:var(--danger)">₹0</strong></div>
-<div class="stat-item"><span>Secured</span><strong id="displayRemaining" style="color:var(--secondary)">₹2,000</strong></div>
+<div class="stat">Money Received<b id="totalIn">₹0</b></div>
+<div class="stat">Money Spent<b id="totalOut">₹0</b></div>
+<div class="stat">Balance<b id="balance">₹0</b></div>
+<div class="stat">This Month Spent<b id="monthOut">₹0</b></div>
 </div>
-<div class="form-group" style="display:flex;gap:8px">
-<input type="number" id="budgetInput" placeholder="Set Pocket Money (₹)">
-<button onclick="setBudget()" style="width:auto;padding:0 18px">Set</button>
-</div>
-<hr style="border:0;border-top:1px solid #334155;margin:15px 0">
-<div class="form-group"><label>🎯 Dream Cop</label>
-<div style="display:flex;gap:8px">
-<input type="text" id="goalNameInput" value="Gaming Headphones">
-<input type="number" id="goalPriceInput" value="1500" style="width:110px">
-</div></div>
-<button onclick="updateGoal()" style="background:#334155;padding:8px;font-size:.85rem">Lock In Dream Goal</button>
-<div style="margin-top:12px;font-size:.85rem">
-<span id="goalStatusText">Goal: Gaming Headphones (₹1,500)</span>
-<div class="progress-container"><div class="progress-bar" id="goalProgressBar"></div></div>
-</div>
-</div>
+<h3>Spending by Category</h3>
+<div id="chart">No spending yet.</div>
+</section>
 
-<div class="card">
-<h2>🤖 AI Impulse Vibe-Checker</h2>
-<p style="font-size:.85rem;color:var(--muted);margin-bottom:12px">Ask AI before you drop cash! Resist temptations for massive Aura XP.</p>
-<div class="form-group"><label>What are you tempted to buy?</label>
-<input type="text" id="itemName" placeholder="e.g., Valorant Skin, Extra Pizza, Drip"></div>
-<div class="form-group"><label>Price (₹)</label>
-<input type="number" id="itemPrice" placeholder="e.g., 600"></div>
-<div class="form-group"><label>Need or Want?</label>
-<select id="itemType"><option value="want">Want 😍</option><option value="need">Need ✅</option></select></div>
-<button class="btn-ai" onclick="checkVibe()">✨ Run Vibe Check</button>
-<button class="btn-skip" onclick="skipItem()">🛡️ I Skipped It (+50 XP)</button>
-<div class="ai-response" id="aiResponse"></div>
+<section class="card">
+<h2>🤖 Smart Alerts & AI Money Coach</h2>
+<div id="alerts"></div>
+<div class="row">
+<input id="budget" type="number" placeholder="Monthly budget ₹">
+<button class="green" onclick="saveBudget()">Save Monthly Budget</button>
 </div>
-</div>
+<p id="streak"></p>
+<div id="badges"></div>
+</section>
 
-<div class="card">
-<h2>🧾 Expense Tracker</h2>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<input type="text" id="expenseName" placeholder="Expense name" style="flex:2">
-<input type="number" id="expensePrice" placeholder="₹" style="flex:1">
-<select id="expenseType" style="flex:1"><option value="need">Need</option><option value="want">Want</option></select>
-<button onclick="addExpense()" style="width:auto;padding:0 20px">Add</button>
+<section class="card">
+<h2 id="formTitle">➕ Add Entry</h2>
+<div class="row">
+<input id="date" type="date">
+<select id="type">
+<option value="out">Money Out</option>
+<option value="in">Money In</option>
+</select>
+<select id="category">
+<option>Food</option><option>Snacks</option><option>Travel</option>
+<option>Recharge</option><option>Study</option><option>Fun</option>
+<option>Shopping</option><option>Pocket Money</option><option>Gift</option><option>Other</option>
+</select>
+<input id="amount" type="number" placeholder="Amount ₹">
 </div>
-<ul class="expense-list" id="expenseList"></ul>
-</div>
-</div>
-<div class="reward-toast" id="toast"></div>
+<input id="note" placeholder="Note e.g. Bus fare, Mom gave pocket money">
+<button onclick="addEntry()" id="saveBtn">Add Entry</button>
+<button class="grey" onclick="cancelEdit()" id="cancelBtn" style="display:none">Cancel Edit</button>
+<p id="msg"></p>
+</section>
 
+<section class="card">
+<h2>📜 Saved History</h2>
+<div class="row">
+<select id="filterCat" onchange="render()">
+<option value="">All Categories</option>
+<option>Food</option><option>Snacks</option><option>Travel</option>
+<option>Recharge</option><option>Study</option><option>Fun</option>
+<option>Shopping</option><option>Pocket Money</option><option>Gift</option><option>Other</option>
+</select>
+<input id="search" placeholder="Search note..." oninput="render()">
+</div>
+<div id="list"></div>
+</section>
+
+</main>
 <script>
-let budget=2000,spent=0,xp=50,goalName="Gaming Headphones",goalPrice=1500;
-const fmt=n=>"₹"+n.toLocaleString("en-IN");
-function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3000)}
-function addXP(n){xp+=n;document.getElementById("xpPoints").textContent=xp;
-let badge=document.getElementById("levelBadge");
-if(xp>=500)badge.textContent="👑 Lvl 4: Money Boss";
-else if(xp>=350)badge.textContent="🔥 Lvl 3: Aura Farmer";
-else if(xp>=200)badge.textContent="💪 Lvl 2: Saving Arc";
-else badge.textContent="🐣 Lvl 1: Broke Era";}
-function render(){let rem=budget-spent;
-document.getElementById("displayBudget").textContent=fmt(budget);
-document.getElementById("displaySpent").textContent=fmt(spent);
-document.getElementById("displayRemaining").textContent=fmt(rem);
-document.getElementById("goalStatusText").textContent=`Goal: ${goalName} (${fmt(goalPrice)}) • Saved ${fmt(Math.max(rem,0))}`;
-document.getElementById("goalProgressBar").style.width=Math.min(100,Math.max(0,rem/goalPrice*100))+"%";}
-function setBudget(){let v=+document.getElementById("budgetInput").value;if(v>0){budget=v;render();toast("💰 Pocket money set to "+fmt(v))}}
-function updateGoal(){goalName=document.getElementById("goalNameInput").value||goalName;goalPrice=+document.getElementById("goalPriceInput").value||goalPrice;render();toast("🎯 Goal locked: "+goalName)}
-function checkVibe(){let name=document.getElementById("itemName").value||"this item",price=+document.getElementById("itemPrice").value||0,type=document.getElementById("itemType").value,rem=budget-spent,box=document.getElementById("aiResponse");box.style.display="block";
-if(!price){box.innerHTML="⚠️ Price ta age de, tarpor vibe check hobe.";return}
-if(price>rem)box.innerHTML=`🚨 <b>Red flag!</b> ${name} costs ${fmt(price)}, but you only have ${fmt(rem)} secured. Skip it, bestie.`;
-else if(type==="need")box.innerHTML=`✅ <b>Vibe passed.</b> ${name} is a need and fits your bag. Buy it guilt-free, +10 XP.`,addXP(10);
-else if(price>rem*0.3)box.innerHTML=`🤔 <b>Impulse alert!</b> ${fmt(price)} is a big chunk of your ${fmt(rem)}. Wait 24 hours. If you still want ${name}, reconsider.`;
-else box.innerHTML=`✨ <b>Small treat, okay vibe.</b> ${name} won't kill your ${goalName} goal, but skipping gives +50 XP.`;}
-function skipItem(){addXP(50);toast("🛡️ W move! +50 Aura XP for skipping");document.getElementById("aiResponse").style.display="block";document.getElementById("aiResponse").innerHTML="🏆 <b>Proud of you!</b> Taka ta tor dream cop er dikei roilo."}
-function addExpense(){let name=document.getElementById("expenseName").value,price=+document.getElementById("expensePrice").value,type=document.getElementById("expenseType").value;
-if(!name||!price)return alert("Name ar price de");
-spent+=price;let li=document.createElement("li");li.className="expense-item";
-li.innerHTML=`<span>${name} <span class="tag tag-${type}">${type}</span></span><strong>-${fmt(price)}</strong>`;
-document.getElementById("expenseList").prepend(li);render();
-if(type==="need")addXP(10);}
+let entries=JSON.parse(localStorage.getItem("mw_entries")||"[]");
+let goal=JSON.parse(localStorage.getItem("mw_goal")||"null");
+let budget=+localStorage.getItem("mw_budget")||0;
+let editId=null;
+const $=id=>document.getElementById(id);
+const today=new Date().toISOString().slice(0,10);
+$("date").value=today; $("date").max=today;
+if(budget)$("budget").value=budget;
+if(goal){$("goalName").value=goal.name;$("goalAmount").value=goal.amount;$("goalDate").value=goal.date;}
+
+function saveAll(){
+ localStorage.setItem("mw_entries",JSON.stringify(entries));
+ localStorage.setItem("mw_goal",JSON.stringify(goal));
+ localStorage.setItem("mw_budget",budget);
+}
+function saveGoal(){
+ let name=$("goalName").value.trim(),amount=+$("goalAmount").value,date=$("goalDate").value;
+ if(!name||!amount||amount<=0||!date){alert("Goal name, positive amount and date are required.");return;}
+ if(date<today){alert("Goal date cannot be in the past.");return;}
+ goal={name,amount,date};saveAll();render();
+}
+function saveBudget(){
+ budget=+$("budget").value;
+ if(!budget||budget<=0){alert("Enter a positive monthly budget.");return;}
+ saveAll();render();
+}
+function addEntry(){
+ let date=$("date").value,type=$("type").value,category=$("category").value;
+ let amount=+$("amount").value,note=$("note").value.trim();
+ if(!date||!category||!note){$("msg").textContent="⚠️ Date, category and note cannot be blank.";return;}
+ if(!amount||amount<=0){$("msg").textContent="⚠️ Amount must be more than ₹0.";return;}
+ if(date>today){$("msg").textContent="⚠️ Date cannot be in the future.";return;}
+ if(editId){
+   let e=entries.find(x=>x.id===editId);
+   Object.assign(e,{date,type,category,amount,note});
+   editId=null;$("formTitle").textContent="➕ Add Entry";$("saveBtn").textContent="Add Entry";$("cancelBtn").style.display="none";
+ }else{
+   entries.push({id:Date.now(),date,type,category,amount,note});
+ }
+ $("amount").value="";$("note").value="";$("msg").textContent="✅ Saved!";
+ saveAll();render();
+}
+function editEntry(id){
+ let e=entries.find(x=>x.id===id);editId=id;
+ $("date").value=e.date;$("type").value=e.type;$("category").value=e.category;
+ $("amount").value=e.amount;$("note").value=e.note;
+ $("formTitle").textContent="✏️ Edit Entry";$("saveBtn").textContent="Update Entry";
+ $("cancelBtn").style.display="block";window.scrollTo(0,0);
+}
+function cancelEdit(){editId=null;$("amount").value="";$("note").value="";
+ $("formTitle").textContent="➕ Add Entry";$("saveBtn").textContent="Add Entry";$("cancelBtn").style.display="none";}
+function deleteEntry(id){
+ if(confirm("Delete this entry?")){entries=entries.filter(x=>x.id!==id);saveAll();render();}
+}
+function render(){
+ let sorted=[...entries].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ let totalIn=entries.filter(e=>e.type==="in").reduce((s,e)=>s+e.amount,0);
+ let totalOut=entries.filter(e=>e.type==="out").reduce((s,e)=>s+e.amount,0);
+ let balance=totalIn-totalOut;
+ let month=today.slice(0,7);
+ let monthOut=entries.filter(e=>e.type==="out"&&e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);
+ $("totalIn").textContent="₹"+totalIn;
+ $("totalOut").textContent="₹"+totalOut;
+ $("balance").textContent="₹"+balance;
+ $("monthOut").textContent="₹"+monthOut;
+
+ let cats={};
+ entries.filter(e=>e.type==="out").forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amount);
+ let max=Math.max(...Object.values(cats),1);
+ $("chart").innerHTML=Object.keys(cats).length?
+  Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>
+  `<div class="catbar">${c}: ₹${v}<div class="catfill" style="width:${v/max*100}%"></div></div>`).join("")
+  :"No spending yet.";
+
+ let alerts=[];
+ if(goal){
+   let left=Math.max(goal.amount-balance,0);
+   let days=Math.max(Math.ceil((new Date(goal.date)-new Date(today))/86400000),0);
+   let pct=goal.amount?Math.min(balance/goal.amount*100,100):0;
+   $("goalText").textContent=`🎯 ${goal.name}: ₹${Math.max(balance,0)} saved of ₹${goal.amount} (${pct.toFixed(0)}%)`;
+   $("goalBar").style.width=pct+"%";
+   $("goalLeft").textContent=left===0?"🎉 Goal completed!":`₹${left} left • ${days} days left`;
+   if(left>0&&days>0)alerts.push(`💡 Save ₹${Math.ceil(left/days)} per day for ${days} days to reach your ${goal.name} goal.`);
+   if(left===0)alerts.push(`🎉 Congratulations! You reached your ${goal.name} goal.`);
+ }else{
+   $("goalText").textContent="No goal set yet.";$("goalBar").style.width="0%";$("goalLeft").textContent="";
+   alerts.push("🎯 Set a saving goal to get your daily saving plan.");
+ }
+ let top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ if(top&&totalOut)alerts.push(`⚠️ ${top[0]} is ${Math.round(top[1]/totalOut*100)}% of your spending (₹${top[1]}). Reducing it will help your goal.`);
+ if(budget){
+   alerts.push(monthOut>budget?`🚨 Budget crossed! You spent ₹${monthOut} of ₹${budget} this month.`:
+   `✅ Budget safe: ₹${monthOut} spent of ₹${budget}, ₹${budget-monthOut} remaining.`);
+ }
+ if(balance<0)alerts.push("🚨 Your balance is negative. Pause non-essential spending.");
+ if(!alerts.length)alerts.push("✅ Great job! Your spending looks balanced.");
+ $("alerts").innerHTML=alerts.map(a=>`<div class="alert">${a}</div>`).join("");
+
+ let spendDays=new Set(entries.filter(e=>e.type==="out").map(e=>e.date));
+ let streak=0,d=new Date();
+ while(!spendDays.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1);if(streak>30)break;}
+ $("streak").textContent="🔥 No-spend streak: "+streak+" day(s)";
+ let badges=[];
+ if(entries.length>=1)badges.push("🏅 First Entry");
+ if(entries.length>=10)badges.push("🏅 Regular Tracker");
+ if(balance>=500)badges.push("🏅 Super Saver");
+ if(streak>=3)badges.push("🏅 No-Spend Hero");
+ $("badges").innerHTML=badges.map(b=>`<span class="badge">${b}</span>`).join("");
+
+ let f=$("filterCat").value,q=$("search").value.toLowerCase();
+ let shown=sorted.filter(e=>(!f||e.category===f)&&e.note.toLowerCase().includes(q));
+ $("list").innerHTML=shown.length?shown.map(e=>`
+  <div class="entry">
+   <div><b>${e.type==="in"?"🟢 +":"🔴 -"}₹${e.amount}</b> • ${e.category}<br>
+   ${e.note}<br><small>${e.date}</small></div>
+   <div><button onclick="editEntry(${e.id})">Edit</button>
+   <button class="red" onclick="deleteEntry(${e.id})">Delete</button></div>
+  </div>`).join(""):"No entries found.";
+}
 render();
 </script>
 </body>
